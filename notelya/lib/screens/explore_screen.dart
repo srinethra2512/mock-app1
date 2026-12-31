@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../data/culture_data.dart';
 import '../models/cultural_topic.dart';
+import 'gallery_screen.dart';
 import 'timeline_screen.dart';
 import 'topic_detail_screen.dart';
 
@@ -67,6 +68,33 @@ class _ExploreScreenState extends State<ExploreScreen> {
                       Text('Indian Cultural History Timeline', style: theme.textTheme.titleMedium?.copyWith(fontWeight: FontWeight.w800)),
                       const SizedBox(height: 4),
                       Text('Explore important events and periods', style: theme.textTheme.bodySmall?.copyWith(color: colorScheme.onSurfaceVariant)),
+                    ]),
+                  ),
+                  Icon(Icons.arrow_forward_rounded, color: colorScheme.primary),
+                ],
+              ),
+            ),
+          ),
+          const SizedBox(height: 12),
+          InkWell(
+            borderRadius: BorderRadius.circular(20),
+            onTap: () => Navigator.of(context).push(MaterialPageRoute<void>(builder: (_) => const GalleryScreen())),
+            child: Container(
+              padding: const EdgeInsets.all(16),
+              decoration: BoxDecoration(
+                color: Colors.white,
+                borderRadius: BorderRadius.circular(20),
+                border: Border.all(color: colorScheme.outlineVariant.withOpacity(0.45)),
+              ),
+              child: Row(
+                children: [
+                  Container(width: 48, height: 48, decoration: BoxDecoration(color: colorScheme.secondaryContainer, borderRadius: BorderRadius.circular(14)), child: Icon(Icons.photo_library_outlined, color: colorScheme.onSecondaryContainer)),
+                  const SizedBox(width: 14),
+                  Expanded(
+                    child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                      Text('Cultural Gallery', style: theme.textTheme.titleMedium?.copyWith(fontWeight: FontWeight.w800)),
+                      const SizedBox(height: 4),
+                      Text('Temples, paintings, festivals, and monuments', style: theme.textTheme.bodySmall?.copyWith(color: colorScheme.onSurfaceVariant)),
                     ]),
                   ),
                   Icon(Icons.arrow_forward_rounded, color: colorScheme.primary),
