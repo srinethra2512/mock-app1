@@ -6,6 +6,7 @@ import '../services/streak_store.dart';
 import '../widgets/notelya_logo.dart';
 import 'progress_screen.dart';
 import 'search_screen.dart';
+import 'settings_screen.dart';
 import 'topic_detail_screen.dart';
 
 class HomeScreen extends StatelessWidget {
@@ -208,6 +209,13 @@ class HomeScreen extends StatelessWidget {
             Navigator.of(context).push(MaterialPageRoute<void>(builder: (_) => const ProgressScreen()));
           },
           icon: Icon(Icons.insights_rounded, color: colorScheme.primary),
+        ),
+        IconButton(
+          tooltip: 'Settings',
+          onPressed: () {
+            Navigator.of(context).push(MaterialPageRoute<void>(builder: (_) => const SettingsScreen()));
+          },
+          icon: Icon(Icons.settings_outlined, color: colorScheme.primary),
         ),
       ],
     );
