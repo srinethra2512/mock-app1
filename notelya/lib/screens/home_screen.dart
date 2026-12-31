@@ -2,14 +2,40 @@ import 'package:flutter/material.dart';
 
 import '../data/culture_data.dart';
 import '../models/culture_category.dart';
+import '../widgets/notelya_logo.dart';
 
-class HomeScreen extends StatelessWidget {
+class HomeScreen extends StatefulWidget {
   const HomeScreen({super.key});
+
+  @override
+  State<HomeScreen> createState() => _HomeScreenState();
+}
+
+class _HomeScreenState extends State<HomeScreen> {
+  final TextEditingController _searchController = TextEditingController();
+  String _query = '';
+
+  List<CultureCategory> get _filteredCategories {
+    final q = _query.trim().toLowerCase();
+    if (q.isEmpty) return CultureData.categories;
+    return CultureData.categories.where((category) {
+      return category.title.toLowerCase().contains(q) ||
+          category.subtitle.toLowerCase().contains(q) ||
+          category.description.toLowerCase().contains(q);
+    }).toList();
+  }
+
+  @override
+  void dispose() {
+    _searchController.dispose();
+    super.dispose();
+  }
 
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     final colorScheme = theme.colorScheme;
+    final categories = _filteredCategories;
 
     return Scaffold(
       body: SafeArea(
@@ -22,28 +48,37 @@ class HomeScreen extends StatelessWidget {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     _buildTopBar(context),
-                    const SizedBox(height: 24),
+                    const SizedBox(height: 22),
                     _buildHeroCard(context),
-                    const SizedBox(height: 28),
+                    const SizedBox(height: 22),
+                    _buildSearchBar(context),
+                    const SizedBox(height: 24),
                     Row(
                       mainAxisAlignment: MainAxisAlignment.spaceBetween,
                       children: [
                         Text(
-                          'Explore categories',
+                          'Cultural categories',
                           style: theme.textTheme.titleLarge,
                         ),
-                        Text(
-                          '${CultureData.categories.length} topics',
-                          style: theme.textTheme.bodyMedium?.copyWith(
-                            color: colorScheme.primary,
-                            fontWeight: FontWeight.w600,
+                        Container(
+                          padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
+                          decoration: BoxDecoration(
+                            color: colorScheme.primaryContainer,
+                            borderRadius: BorderRadius.circular(20),
+                          ),
+                          child: Text(
+                            '${categories.length} ${categories.length == 1 ? 'topic' : 'topics'}',
+                            style: theme.textTheme.labelMedium?.copyWith(
+                              color: colorScheme.onPrimaryContainer,
+                              fontWeight: FontWeight.w700,
+                            ),
                           ),
                         ),
                       ],
                     ),
                     const SizedBox(height: 6),
                     Text(
-                      'Pick a theme to begin your cultural journey.',
+                      'Search or pick a theme to begin your cultural journey.',
                       style: theme.textTheme.bodyMedium?.copyWith(
                         color: colorScheme.onSurfaceVariant,
                       ),
@@ -53,24 +88,27 @@ class HomeScreen extends StatelessWidget {
                 ),
               ),
             ),
-            SliverPadding(
-              padding: const EdgeInsets.fromLTRB(20, 0, 20, 24),
-              sliver: SliverGrid(
-                delegate: SliverChildBuilderDelegate(
-                  (context, index) {
-                    final category = CultureData.categories[index];
-                    return _CategoryCard(category: category);
-                  },
-                  childCount: CultureData.categories.length,
-                ),
-                gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
-                  crossAxisCount: 2,
-                  mainAxisSpacing: 14,
-                  crossAxisSpacing: 14,
-                  childAspectRatio: 0.86,
+            if (categories.isEmpty)
+              SliverToBoxAdapter(child: _buildEmptyState(context))
+            else
+              SliverPadding(
+                padding: const EdgeInsets.fromLTRB(20, 0, 20, 24),
+                sliver: SliverGrid(
+                  delegate: SliverChildBuilderDelegate(
+                    (context, index) {
+                      final category = categories[index];
+                      return _CategoryCard(category: category);
+                    },
+                    childCount: categories.length,
+                  ),
+                  gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
+                    crossAxisCount: 2,
+                    mainAxisSpacing: 14,
+                    crossAxisSpacing: 14,
+                    childAspectRatio: 0.86,
+                  ),
                 ),
               ),
-            ),
             SliverToBoxAdapter(
               child: Padding(
                 padding: const EdgeInsets.fromLTRB(20, 0, 20, 32),
@@ -89,18 +127,7 @@ class HomeScreen extends StatelessWidget {
 
     return Row(
       children: [
-        Container(
-          width: 46,
-          height: 46,
-          decoration: BoxDecoration(
-            color: colorScheme.primaryContainer,
-            borderRadius: BorderRadius.circular(14),
-          ),
-          child: Icon(
-            Icons.auto_stories_rounded,
-            color: colorScheme.onPrimaryContainer,
-          ),
-        ),
+        const NotelyaLogo(size: 48),
         const SizedBox(width: 12),
         Expanded(
           child: Column(
@@ -127,15 +154,64 @@ class HomeScreen extends StatelessWidget {
             color: colorScheme.secondaryContainer,
             borderRadius: BorderRadius.circular(20),
           ),
-          child: Text(
-            'For Students',
-            style: theme.textTheme.labelMedium?.copyWith(
-              color: colorScheme.onSecondaryContainer,
-              fontWeight: FontWeight.w700,
-            ),
+          child: Row(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Icon(Icons.school_outlined, size: 16, color: colorScheme.onSecondaryContainer),
+              const SizedBox(width: 6),
+              Text(
+                'Student',
+                style: theme.textTheme.labelMedium?.copyWith(
+                  color: colorScheme.onSecondaryContainer,
+                  fontWeight: FontWeight.w700,
+                ),
+              ),
+            ],
           ),
         ),
       ],
+    );
+  }
+
+  Widget _buildSearchBar(BuildContext context) {
+    final theme = Theme.of(context);
+    final colorScheme = theme.colorScheme;
+
+    return Container(
+      decoration: BoxDecoration(
+        color: Colors.white,
+        borderRadius: BorderRadius.circular(18),
+        border: Border.all(color: colorScheme.outlineVariant.withOpacity(0.5)),
+        boxShadow: [
+          BoxShadow(
+            color: Colors.black.withOpacity(0.03),
+            blurRadius: 12,
+            offset: const Offset(0, 4),
+          ),
+        ],
+      ),
+      child: TextField(
+        controller: _searchController,
+        onChanged: (value) => setState(() => _query = value),
+        textInputAction: TextInputAction.search,
+        decoration: InputDecoration(
+          hintText: 'Search monuments, festivals, food...',
+          hintStyle: TextStyle(color: colorScheme.onSurfaceVariant.withOpacity(0.8)),
+          prefixIcon: Icon(Icons.search_rounded, color: colorScheme.primary),
+          suffixIcon: _query.isEmpty
+              ? null
+              : IconButton(
+                  tooltip: 'Clear search',
+                  onPressed: () {
+                    _searchController.clear();
+                    setState(() => _query = '');
+                  },
+                  icon: Icon(Icons.close_rounded, color: colorScheme.onSurfaceVariant),
+                ),
+          border: InputBorder.none,
+          contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 16),
+        ),
+      ),
     );
   }
 
@@ -150,7 +226,7 @@ class HomeScreen extends StatelessWidget {
         gradient: LinearGradient(
           colors: [
             colorScheme.primary,
-            colorScheme.primary.withOpacity(0.78),
+            colorScheme.primary.withOpacity(0.82),
             const Color(0xFFE39A5A),
           ],
           begin: Alignment.topLeft,
@@ -176,7 +252,7 @@ class HomeScreen extends StatelessWidget {
               border: Border.all(color: Colors.white.withOpacity(0.2)),
             ),
             child: const Text(
-              'Namaste, Explorer 👋',
+              'Welcome to Notelya 👋',
               style: TextStyle(
                 color: Colors.white,
                 fontWeight: FontWeight.w600,
@@ -223,6 +299,35 @@ class HomeScreen extends StatelessWidget {
     );
   }
 
+  Widget _buildEmptyState(BuildContext context) {
+    final theme = Theme.of(context);
+    final colorScheme = theme.colorScheme;
+    return Padding(
+      padding: const EdgeInsets.fromLTRB(20, 10, 20, 24),
+      child: Container(
+        padding: const EdgeInsets.all(24),
+        decoration: BoxDecoration(
+          color: colorScheme.surface,
+          borderRadius: BorderRadius.circular(20),
+          border: Border.all(color: colorScheme.outlineVariant.withOpacity(0.5)),
+        ),
+        child: Column(
+          children: [
+            Icon(Icons.search_off_rounded, size: 42, color: colorScheme.primary),
+            const SizedBox(height: 12),
+            Text('No categories found', style: theme.textTheme.titleMedium),
+            const SizedBox(height: 6),
+            Text(
+              'Try searching for “festivals”, “food”, or “art”.',
+              textAlign: TextAlign.center,
+              style: theme.textTheme.bodyMedium?.copyWith(color: colorScheme.onSurfaceVariant),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+
   Widget _buildFooterNote(BuildContext context) {
     final theme = Theme.of(context);
     final colorScheme = theme.colorScheme;
@@ -240,7 +345,7 @@ class HomeScreen extends StatelessWidget {
           const SizedBox(width: 12),
           Expanded(
             child: Text(
-              'New lessons and stories will be added in upcoming prompts. Start exploring a category to learn more about India\'s heritage.',
+              'Tip: Use the search bar to quickly find a cultural topic. More lessons and stories will be added in upcoming prompts.',
               style: theme.textTheme.bodyMedium?.copyWith(
                 color: colorScheme.onSurfaceVariant,
                 height: 1.45,
