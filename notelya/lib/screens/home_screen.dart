@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../data/culture_data.dart';
 import '../models/culture_category.dart';
+import '../services/streak_store.dart';
 import '../widgets/notelya_logo.dart';
 import 'progress_screen.dart';
 import 'search_screen.dart';
@@ -15,6 +16,9 @@ class HomeScreen extends StatelessWidget {
     final theme = Theme.of(context);
     final colorScheme = theme.colorScheme;
     final categories = CultureData.categories;
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      StreakStore.instance.ensureTodayCounted();
+    });
 
     return Scaffold(
       body: SafeArea(
@@ -27,7 +31,9 @@ class HomeScreen extends StatelessWidget {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     _buildTopBar(context),
-                    const SizedBox(height: 22),
+                    const SizedBox(height: 14),
+                    _buildStreakCard(context),
+                    const SizedBox(height: 18),
                     _buildHeroCard(context),
                     const SizedBox(height: 22),
                     _buildSearchBar(context),
@@ -122,6 +128,54 @@ class HomeScreen extends StatelessWidget {
           ],
         ),
       ),
+    );
+  }
+
+  Widget _buildStreakCard(BuildContext context) {
+    final theme = Theme.of(context);
+    final colorScheme = theme.colorScheme;
+    final streak = StreakStore.instance;
+    return AnimatedBuilder(
+      animation: streak,
+      builder: (context, _) {
+        return Container(
+          padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
+          decoration: BoxDecoration(
+            color: Colors.white,
+            borderRadius: BorderRadius.circular(20),
+            border: Border.all(color: colorScheme.outlineVariant.withOpacity(0.45)),
+          ),
+          child: Row(
+            children: [
+              Container(
+                width: 46,
+                height: 46,
+                decoration: BoxDecoration(
+                  color: const Color(0xFFFFF1E8),
+                  borderRadius: BorderRadius.circular(14),
+                ),
+                child: const Icon(Icons.local_fire_department_rounded, color: Color(0xFFFF6A2A), size: 28),
+              ),
+              const SizedBox(width: 12),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text('Daily learning streak', style: theme.textTheme.titleSmall?.copyWith(fontWeight: FontWeight.w800)),
+                    const SizedBox(height: 2),
+                    Text(streak.todayCompleted ? 'You\'re learning today. Keep it up!' : 'Start learning today to grow your streak.', style: theme.textTheme.bodySmall?.copyWith(color: colorScheme.onSurfaceVariant)),
+                  ],
+                ),
+              ),
+              Container(
+                padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+                decoration: BoxDecoration(color: const Color(0xFFFFF1E8), borderRadius: BorderRadius.circular(16)),
+                child: Text('${streak.streakDays} day${streak.streakDays == 1 ? '' : 's'}', style: theme.textTheme.titleSmall?.copyWith(color: const Color(0xFFE85D24), fontWeight: FontWeight.w800)),
+              ),
+            ],
+          ),
+        );
+      },
     );
   }
 
