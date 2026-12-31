@@ -27,6 +27,16 @@ void main() {
     expect(find.text('Activities'), findsOneWidget);
     expect(find.text('My Notebook'), findsOneWidget);
 
+    // Open featured topic detail page
+    await tester.tap(find.text('Taj Mahal').first);
+    await tester.pumpAndSettle();
+    expect(find.text('Introduction'), findsOneWidget);
+    expect(find.text('History'), findsOneWidget);
+    expect(find.text('Important Points'), findsOneWidget);
+
+    await tester.tap(find.byTooltip('Back'));
+    await tester.pumpAndSettle();
+
     // Switch to Explore tab
     await tester.tap(find.text('Explore').last);
     await tester.pumpAndSettle();
@@ -34,6 +44,16 @@ void main() {
     expect(find.text('Category filters'), findsOneWidget);
     expect(find.text('Cultural topic collections'), findsOneWidget);
     expect(find.text('All'), findsOneWidget);
+
+    // Open a topic detail page
+    await tester.tap(find.text('Diwali').first);
+    await tester.pumpAndSettle();
+    expect(find.text('Introduction'), findsOneWidget);
+    expect(find.text('History'), findsOneWidget);
+    expect(find.text('Important Points'), findsOneWidget);
+
+    await tester.tap(find.byTooltip('Back'));
+    await tester.pumpAndSettle();
 
     // Switch to My Notebook tab
     await tester.tap(find.text('My Notebook').last);

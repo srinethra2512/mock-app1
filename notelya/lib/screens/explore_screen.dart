@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../data/culture_data.dart';
 import '../models/cultural_topic.dart';
+import 'topic_detail_screen.dart';
 
 class ExploreScreen extends StatefulWidget {
   const ExploreScreen({super.key});
@@ -177,7 +178,7 @@ class _TopicCollectionCard extends StatelessWidget {
       ),
       clipBehavior: Clip.antiAlias,
       child: InkWell(
-        onTap: () => _showTopicDetails(context, topic),
+        onTap: () { Navigator.of(context).push(MaterialPageRoute<void>(builder: (_) => TopicDetailScreen(topic: topic))); },
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
@@ -288,77 +289,4 @@ class _TopicCollectionCard extends StatelessWidget {
     );
   }
 
-  void _showTopicDetails(BuildContext context, CulturalTopic topic) {
-    final theme = Theme.of(context);
-    final colorScheme = theme.colorScheme;
-    showModalBottomSheet<void>(
-      context: context,
-      isScrollControlled: true,
-      backgroundColor: theme.scaffoldBackgroundColor,
-      shape: const RoundedRectangleBorder(
-        borderRadius: BorderRadius.vertical(top: Radius.circular(28)),
-      ),
-      builder: (context) {
-        return Padding(
-          padding: const EdgeInsets.fromLTRB(20, 12, 20, 28),
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Center(
-                child: Container(
-                  width: 44,
-                  height: 5,
-                  decoration: BoxDecoration(
-                    color: colorScheme.outlineVariant,
-                    borderRadius: BorderRadius.circular(10),
-                  ),
-                ),
-              ),
-              const SizedBox(height: 16),
-              ClipRRect(
-                borderRadius: BorderRadius.circular(20),
-                child: AspectRatio(
-                  aspectRatio: 16 / 9,
-                  child: Image.network(
-                    topic.imageUrl,
-                    fit: BoxFit.cover,
-                    errorBuilder: (context, error, stackTrace) => Container(
-                      color: colorScheme.primaryContainer.withOpacity(0.4),
-                      child: Icon(Icons.image_outlined, size: 48, color: colorScheme.primary),
-                    ),
-                  ),
-                ),
-              ),
-              const SizedBox(height: 16),
-              Text(topic.categoryLabel, style: theme.textTheme.labelLarge?.copyWith(color: colorScheme.primary, fontWeight: FontWeight.w700)),
-              const SizedBox(height: 6),
-              Text(topic.title, style: theme.textTheme.headlineMedium?.copyWith(fontSize: 28)),
-              const SizedBox(height: 6),
-              Row(
-                children: [
-                  Icon(Icons.place_outlined, size: 16, color: colorScheme.onSurfaceVariant),
-                  const SizedBox(width: 4),
-                  Text(topic.location, style: theme.textTheme.bodyMedium?.copyWith(color: colorScheme.onSurfaceVariant)),
-                ],
-              ),
-              const SizedBox(height: 14),
-              Text(
-                topic.description,
-                style: theme.textTheme.bodyLarge?.copyWith(color: colorScheme.onSurfaceVariant, height: 1.6),
-              ),
-              const SizedBox(height: 18),
-              SizedBox(
-                width: double.infinity,
-                child: FilledButton(
-                  onPressed: () => Navigator.pop(context),
-                  child: const Text('Close'),
-                ),
-              ),
-            ],
-          ),
-        );
-      },
-    );
-  }
 }
