@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../data/culture_data.dart';
 import '../models/cultural_topic.dart';
+import 'timeline_screen.dart';
 import 'topic_detail_screen.dart';
 
 class ExploreScreen extends StatefulWidget {
@@ -44,6 +45,33 @@ class _ExploreScreenState extends State<ExploreScreen> {
             style: theme.textTheme.bodyLarge?.copyWith(
               color: colorScheme.onSurfaceVariant,
               height: 1.5,
+            ),
+          ),
+          const SizedBox(height: 16),
+          InkWell(
+            borderRadius: BorderRadius.circular(20),
+            onTap: () => Navigator.of(context).push(MaterialPageRoute<void>(builder: (_) => const TimelineScreen())),
+            child: Container(
+              padding: const EdgeInsets.all(16),
+              decoration: BoxDecoration(
+                gradient: LinearGradient(colors: [colorScheme.primaryContainer, const Color(0xFFF6E7D8)], begin: Alignment.topLeft, end: Alignment.bottomRight),
+                borderRadius: BorderRadius.circular(20),
+                border: Border.all(color: colorScheme.outlineVariant.withOpacity(0.35)),
+              ),
+              child: Row(
+                children: [
+                  Container(width: 48, height: 48, decoration: BoxDecoration(color: Colors.white.withOpacity(0.8), borderRadius: BorderRadius.circular(14)), child: Icon(Icons.timeline_rounded, color: colorScheme.primary)),
+                  const SizedBox(width: 14),
+                  Expanded(
+                    child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                      Text('Indian Cultural History Timeline', style: theme.textTheme.titleMedium?.copyWith(fontWeight: FontWeight.w800)),
+                      const SizedBox(height: 4),
+                      Text('Explore important events and periods', style: theme.textTheme.bodySmall?.copyWith(color: colorScheme.onSurfaceVariant)),
+                    ]),
+                  ),
+                  Icon(Icons.arrow_forward_rounded, color: colorScheme.primary),
+                ],
+              ),
             ),
           ),
           const SizedBox(height: 20),
