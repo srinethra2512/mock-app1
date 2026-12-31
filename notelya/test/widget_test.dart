@@ -19,7 +19,7 @@ void main() {
     expect(find.text('Taj Mahal'), findsOneWidget);
     expect(find.text('Cultural categories'), findsOneWidget);
     expect(find.byIcon(Icons.search_rounded), findsOneWidget);
-    expect(find.text('Monuments'), findsOneWidget);
     expect(find.text('Festivals'), findsOneWidget);
+    expect(find.text('Art'), findsWidgets);
   });
 }

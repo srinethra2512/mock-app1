@@ -371,7 +371,7 @@ class _HomeScreenState extends State<HomeScreen> {
         onChanged: (value) => setState(() => _query = value),
         textInputAction: TextInputAction.search,
         decoration: InputDecoration(
-          hintText: 'Search monuments, festivals, food...',
+          hintText: 'Search festivals, dance, music, food...' ,
           hintStyle: TextStyle(color: colorScheme.onSurfaceVariant.withOpacity(0.8)),
           prefixIcon: Icon(Icons.search_rounded, color: colorScheme.primary),
           suffixIcon: _query.isEmpty

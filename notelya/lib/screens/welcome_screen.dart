@@ -97,10 +97,10 @@ class WelcomeScreen extends StatelessWidget {
                   runSpacing: 10,
                   alignment: WrapAlignment.center,
                   children: const [
-                    _FeaturePill(icon: Icons.account_balance_outlined, label: 'Monuments'),
                     _FeaturePill(icon: Icons.celebration_outlined, label: 'Festivals'),
-                    _FeaturePill(icon: Icons.palette_outlined, label: 'Art & Craft'),
-                    _FeaturePill(icon: Icons.restaurant_outlined, label: 'Cuisine'),
+                    _FeaturePill(icon: Icons.palette_outlined, label: 'Art'),
+                    _FeaturePill(icon: Icons.music_note_outlined, label: 'Music'),
+                    _FeaturePill(icon: Icons.restaurant_outlined, label: 'Food'),
                   ],
                 ),
                 const Spacer(),
