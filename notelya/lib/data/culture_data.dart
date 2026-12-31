@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../models/culture_category.dart';
+import '../models/featured_topic.dart';
 
 class CultureData {
   static const List<CultureCategory> categories = [
@@ -62,9 +63,19 @@ class CultureData {
           'Explore India\'s many languages, scripts, and expressions that carry history, poetry, and identity.',
       icon: Icons.translate_outlined,
       accentColor: Color(0xFF7A6AAE),
-      imageLabel: '🕉️',
+      imageLabel: '📜',
     ),
   ];
+
+  static const FeaturedTopic featuredTopic = FeaturedTopic(
+    title: 'Taj Mahal',
+    subtitle: 'A timeless symbol of love',
+    description:
+        'Discover the story behind India\'s most iconic monument — a masterpiece of Mughal architecture and a UNESCO World Heritage Site in Agra.',
+    imageUrl:
+        'https://images.unsplash.com/photo-1564507592333-c60657eea523?auto=format&fit=crop&w=1200&q=80',
+    categoryLabel: 'Featured Monument',
+  );
 
   static const String appTagline = 'Discover the soul of India, one story at a time.';
   static const String welcomeMessage =

@@ -15,6 +15,8 @@ void main() {
     await tester.tap(find.text('Start Exploring'));
     await tester.pumpAndSettle();
 
+    expect(find.text('Featured cultural topic'), findsOneWidget);
+    expect(find.text('Taj Mahal'), findsOneWidget);
     expect(find.text('Cultural categories'), findsOneWidget);
     expect(find.byIcon(Icons.search_rounded), findsOneWidget);
     expect(find.text('Monuments'), findsOneWidget);
