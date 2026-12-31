@@ -74,6 +74,27 @@ class ActivityData {
     MatchingPair(left: 'Taj Mahal', right: 'Monument in Agra'),
   ];
 
+  static const List<CulturalChecklist> checklists = [
+    CulturalChecklist(id: 'festivals', title: 'Festival Explorer', categoryLabel: 'Festivals', items: [
+      ChecklistItem(id: 'f1', title: 'Read about Diwali', subtitle: 'Learn why it is called the Festival of Lights.'),
+      ChecklistItem(id: 'f2', title: 'Discover Pongal traditions', subtitle: 'Find out how Tamil Nadu celebrates harvest.'),
+      ChecklistItem(id: 'f3', title: 'Learn about Holi colors', subtitle: 'Understand the story behind Holi.'),
+      ChecklistItem(id: 'f4', title: 'Take the Festivals quiz', subtitle: 'Test your festival knowledge.'),
+    ]),
+    CulturalChecklist(id: 'arts', title: 'Art & Dance Explorer', categoryLabel: 'Art & Dance', items: [
+      ChecklistItem(id: 'a1', title: 'Explore Tanjore painting', subtitle: 'See what makes gold foil art special.'),
+      ChecklistItem(id: 'a2', title: 'Learn about Madhubani art', subtitle: 'Discover folk art from Bihar.'),
+      ChecklistItem(id: 'a3', title: 'Read about Bharatanatyam', subtitle: 'Learn a classical dance from Tamil Nadu.'),
+      ChecklistItem(id: 'a4', title: 'Try a matching game', subtitle: 'Match cultural items to their meanings.'),
+    ]),
+    CulturalChecklist(id: 'heritage', title: 'Heritage Explorer', categoryLabel: 'Heritage', items: [
+      ChecklistItem(id: 'h1', title: 'Visit the Taj Mahal topic', subtitle: 'Read history and important points.'),
+      ChecklistItem(id: 'h2', title: 'Explore Hampi', subtitle: 'Learn about the Vijayanagara Empire.'),
+      ChecklistItem(id: 'h3', title: 'Listen to an audio summary', subtitle: 'Use the Listen button on a topic page.'),
+      ChecklistItem(id: 'h4', title: 'Save a topic to My Notebook', subtitle: 'Bookmark your favorite cultural topic.'),
+    ]),
+  ];
+
   static const List<WritingTask> writingTasks = [
     WritingTask(id: 'festival-memory', title: 'My Favorite Festival', prompt: 'Write about your favorite Indian festival. What do people do, eat, and celebrate?', hint: 'Mention the name, where it is celebrated, and why you like it.'),
     WritingTask(id: 'heritage-place', title: 'A Heritage Place I Want to Visit', prompt: 'Choose an Indian monument or heritage place and write why you want to visit it.', hint: 'Include its location, history, and what makes it special.'),

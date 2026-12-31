@@ -32,3 +32,25 @@ class WritingTask {
     required this.hint,
   });
 }
+
+class ChecklistItem {
+  final String id;
+  final String title;
+  final String subtitle;
+
+  const ChecklistItem({required this.id, required this.title, required this.subtitle});
+}
+
+class CulturalChecklist {
+  final String id;
+  final String title;
+  final String categoryLabel;
+  final List<ChecklistItem> items;
+
+  const CulturalChecklist({
+    required this.id,
+    required this.title,
+    required this.categoryLabel,
+    required this.items,
+  });
+}

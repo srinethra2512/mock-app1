@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import 'checklist_screen.dart';
 import 'matching_game_screen.dart';
 import 'quiz_list_screen.dart';
 import 'writing_task_screen.dart';
@@ -53,6 +54,14 @@ class ActivitiesScreen extends StatelessWidget {
             color: const Color(0xFF5C7FA6),
             meta: '3 prompts',
             onTap: () => Navigator.of(context).push(MaterialPageRoute<void>(builder: (_) => const WritingTaskScreen())),
+          ),
+          _ActivityCard(
+            title: 'Cultural Checklists',
+            description: 'Tick off cultural exploration tasks and track your learning progress.',
+            icon: Icons.checklist_rounded,
+            color: const Color(0xFF7A6AAE),
+            meta: 'Track progress',
+            onTap: () => Navigator.of(context).push(MaterialPageRoute<void>(builder: (_) => const ChecklistScreen())),
           ),
         ],
       ),
