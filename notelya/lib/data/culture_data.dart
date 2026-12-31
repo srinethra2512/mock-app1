@@ -108,6 +108,7 @@ class CultureData {
     categoryLabel: 'Architecture',
     imageUrl: 'https://images.unsplash.com/photo-1564507592333-c60657eea523?auto=format&fit=crop&w=1200&q=80',
     tag: 'UNESCO Site',
+    keywords: ['taj mahal', 'agra', 'mughal', 'monument', 'marble', 'unesco', 'architecture'],
   );
 
   static const List<CulturalTopic> exploreTopics = [
@@ -130,6 +131,7 @@ class CultureData {
       categoryLabel: 'Festivals',
       imageUrl: 'https://images.unsplash.com/photo-1605292356183-a77d0a9c9d1d?auto=format&fit=crop&w=1200&q=80',
       tag: 'Festival of Lights',
+      keywords: ['diwali', 'deepavali', 'lamps', 'lights', 'festival', 'rangoli', 'sweets'],
     ),
     CulturalTopic(
       id: 'pongal',
@@ -150,6 +152,7 @@ class CultureData {
       categoryLabel: 'Festivals',
       imageUrl: 'https://images.unsplash.com/photo-1524492412937-b28074a5d7da?auto=format&fit=crop&w=1200&q=80',
       tag: 'Harvest Festival',
+      keywords: ['pongal', 'harvest', 'tamil nadu', 'thai', 'farmers', 'kolam', 'sun'],
     ),    CulturalTopic(
       id: 'holi',
       title: 'Holi',
@@ -169,6 +172,7 @@ class CultureData {
       categoryLabel: 'Festivals',
       imageUrl: 'https://images.unsplash.com/photo-1596461404969-9ae70f2830c1?auto=format&fit=crop&w=1200&q=80',
       tag: 'Colors',
+      keywords: ['holi', 'colors', 'spring', 'gulal', 'festival', 'celebration'],
     ),
     CulturalTopic(
       id: 'madhubani',
@@ -189,6 +193,7 @@ class CultureData {
       categoryLabel: 'Art',
       imageUrl: 'https://images.unsplash.com/photo-1582555172866-f73bb12a2ab3?auto=format&fit=crop&w=1200&q=80',
       tag: 'Folk Art',
+      keywords: ['madhubani', 'mithila', 'bihar', 'folk art', 'painting', 'patterns'],
     ),
     CulturalTopic(
       id: 'tanjore-painting',
@@ -209,6 +214,7 @@ class CultureData {
       categoryLabel: 'Art',
       imageUrl: 'https://images.unsplash.com/photo-1578301978693-85fa9c0320b9?auto=format&fit=crop&w=1200&q=80',
       tag: 'Classical Art',
+      keywords: ['tanjore', 'thanjavur', 'painting', 'gold foil', 'tamil nadu', 'classical art'],
     ),    CulturalTopic(
       id: 'bharatanatyam',
       title: 'Bharatanatyam',
@@ -228,6 +234,7 @@ class CultureData {
       categoryLabel: 'Dance',
       imageUrl: 'https://images.unsplash.com/photo-1535525153412-5a42439a210d?auto=format&fit=crop&w=1200&q=80',
       tag: 'Classical Dance',
+      keywords: ['bharatanatyam', 'dance', 'tamil nadu', 'classical', 'mudras', 'temple'],
     ),
     CulturalTopic(
       id: 'sitar',
@@ -248,6 +255,7 @@ class CultureData {
       categoryLabel: 'Music',
       imageUrl: 'https://images.unsplash.com/photo-1511379938547-c1f69419868d?auto=format&fit=crop&w=1200&q=80',
       tag: 'Classical',
+      keywords: ['sitar', 'music', 'hindustani', 'carnatic', 'raga', 'tabla', 'classical'],
     ),
     CulturalTopic(
       id: 'biryani',
@@ -268,6 +276,7 @@ class CultureData {
       categoryLabel: 'Food',
       imageUrl: 'https://images.unsplash.com/photo-1563379091339-03b21ab4a4f8?auto=format&fit=crop&w=1200&q=80',
       tag: 'Regional Cuisine',
+      keywords: ['biryani', 'food', 'rice', 'spices', 'hyderabadi', 'cuisine'],
     ),
     CulturalTopic(
       id: 'hampi',
@@ -288,6 +297,7 @@ class CultureData {
       categoryLabel: 'Architecture',
       imageUrl: 'https://images.unsplash.com/photo-1600100397608-f010c8b8c5d3?auto=format&fit=crop&w=1200&q=80',
       tag: 'Heritage Site',
+      keywords: ['hampi', 'karnataka', 'vijayanagara', 'ruins', 'heritage', 'temple', 'architecture'],
     ),
     CulturalTopic(
       id: 'namaste',
@@ -308,6 +318,7 @@ class CultureData {
       categoryLabel: 'Traditions',
       imageUrl: 'https://images.unsplash.com/photo-1524492412937-b28074a5d7da?auto=format&fit=crop&w=1200&q=80',
       tag: 'Everyday Culture',
+      keywords: ['namaste', 'greeting', 'tradition', 'respect', 'culture', 'customs'],
     ),
   ];
 

@@ -21,6 +21,23 @@ void main() {
     expect(find.text('Cultural categories'), findsOneWidget);
     expect(find.byIcon(Icons.search_rounded), findsOneWidget);
 
+    // Search feature
+    await tester.tap(find.text('Search by title, category, or keyword...'));
+    await tester.pumpAndSettle();
+    expect(find.text('Search'), findsWidgets);
+    await tester.enterText(find.byType(TextField), 'Pongal');
+    await tester.pumpAndSettle();
+    expect(find.text('Pongal'), findsWidgets);
+    await tester.tap(find.text('Pongal').last);
+    await tester.pumpAndSettle();
+    expect(find.text('Introduction'), findsOneWidget);
+    expect(find.text('History'), findsOneWidget);
+    expect(find.text('Important Points'), findsOneWidget);
+    await tester.tap(find.byTooltip('Back'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.byTooltip('Back'));
+    await tester.pumpAndSettle();
+
     // Bottom navigation
     expect(find.text('Home'), findsWidgets);
     expect(find.text('Explore'), findsWidgets);

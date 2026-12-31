@@ -10,6 +10,7 @@ class CulturalTopic {
   final String categoryLabel;
   final String imageUrl;
   final String tag;
+  final List<String> keywords;
 
   const CulturalTopic({
     required this.id,
@@ -23,5 +24,6 @@ class CulturalTopic {
     required this.categoryLabel,
     required this.imageUrl,
     required this.tag,
+    this.keywords = const [],
   });
 }
