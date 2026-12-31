@@ -3,7 +3,9 @@ import 'package:flutter/material.dart';
 import '../data/activity_data.dart';
 
 class QuizScreen extends StatefulWidget {
-  const QuizScreen({super.key});
+  final TopicQuiz quiz;
+
+  const QuizScreen({super.key, required this.quiz});
 
   @override
   State<QuizScreen> createState() => _QuizScreenState();
@@ -17,7 +19,7 @@ class _QuizScreenState extends State<QuizScreen> {
 
   void _select(int optionIndex) {
     if (_answered) return;
-    final question = ActivityData.quizQuestions[_index];
+    final question = widget.quiz.questions[_index];
     setState(() {
       _selected = optionIndex;
       _answered = true;
@@ -26,54 +28,67 @@ class _QuizScreenState extends State<QuizScreen> {
   }
 
   void _next() {
-    if (_index < ActivityData.quizQuestions.length - 1) {
+    final total = widget.quiz.questions.length;
+    if (_index < total - 1) {
       setState(() {
         _index++;
         _selected = null;
         _answered = false;
       });
     } else {
-      showDialog<void>(
-        context: context,
-        builder: (context) => AlertDialog(
-          title: const Text('Quiz complete!'),
-          content: Text('You scored $_score out of ${ActivityData.quizQuestions.length}.'),
-          actions: [
-            TextButton(onPressed: () => Navigator.pop(context), child: const Text('Close')),
-            FilledButton(
-              onPressed: () {
-                Navigator.pop(context);
-                setState(() {
-                  _index = 0;
-                  _score = 0;
-                  _selected = null;
-                  _answered = false;
-                });
-              },
-              child: const Text('Retry'),
-            ),
-          ],
-        ),
-      );
+      _showResult();
     }
+  }
+
+  void _showResult() {
+    final total = widget.quiz.questions.length;
+    showDialog<void>(
+      context: context,
+      builder: (context) => AlertDialog(
+        title: const Text('Quiz complete!'),
+        content: Text('You scored $_score out of $total.\n\nReview the correct answers by retrying or exploring more quizzes.'),
+        actions: [
+          TextButton(onPressed: () => Navigator.pop(context), child: const Text('Close')),
+          FilledButton(
+            onPressed: () {
+              Navigator.pop(context);
+              setState(() {
+                _index = 0;
+                _score = 0;
+                _selected = null;
+                _answered = false;
+              });
+            },
+            child: const Text('Retry'),
+          ),
+        ],
+      ),
+    );
   }
 
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     final colorScheme = theme.colorScheme;
-    final question = ActivityData.quizQuestions[_index];
+    final questions = widget.quiz.questions;
+    final question = questions[_index];
 
     return Scaffold(
-      appBar: AppBar(title: const Text('Culture Quiz')),
+      appBar: AppBar(title: Text(widget.quiz.title)),
       body: Padding(
         padding: const EdgeInsets.all(20),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Text('Question ${_index + 1} of ${ActivityData.quizQuestions.length}', style: theme.textTheme.labelLarge?.copyWith(color: colorScheme.primary, fontWeight: FontWeight.w700)),
+            Row(
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              children: [
+                Text('Question ${_index + 1} of ${questions.length}', style: theme.textTheme.labelLarge?.copyWith(color: colorScheme.primary, fontWeight: FontWeight.w700)),
+                Text('Score: $_score', style: theme.textTheme.labelLarge?.copyWith(color: colorScheme.onSurfaceVariant, fontWeight: FontWeight.w700)),
+              ],
+            ),
             const SizedBox(height: 8),
-            LinearProgressIndicator(value: (_index + 1) / ActivityData.quizQuestions.length, minHeight: 8, borderRadius: BorderRadius.circular(10)),
+            LinearProgressIndicator(value: (_index + 1) / questions.length, minHeight: 8, borderRadius: BorderRadius.circular(10)),
             const SizedBox(height: 24),
             Text(question.question, style: theme.textTheme.titleLarge?.copyWith(fontWeight: FontWeight.w800, height: 1.3)),
             const SizedBox(height: 20),
@@ -117,12 +132,21 @@ class _QuizScreenState extends State<QuizScreen> {
                 width: double.infinity,
                 padding: const EdgeInsets.all(14),
                 decoration: BoxDecoration(color: colorScheme.primaryContainer.withOpacity(0.45), borderRadius: BorderRadius.circular(14)),
-                child: Text(question.explanation, style: theme.textTheme.bodyMedium?.copyWith(color: colorScheme.onSurfaceVariant, height: 1.45)),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text('Correct answer: ${question.options[question.correctIndex]}', style: theme.textTheme.labelLarge?.copyWith(color: Colors.green.shade800, fontWeight: FontWeight.w700)),
+                    const SizedBox(height: 4),
+                    Text(question.explanation, style: theme.textTheme.bodyMedium?.copyWith(color: colorScheme.onSurfaceVariant, height: 1.45)),
+                  ],
+                ),
               ),
               const Spacer(),
-              SizedBox(width: double.infinity, child: FilledButton(onPressed: _next, child: Text(_index == ActivityData.quizQuestions.length - 1 ? 'Finish' : 'Next question'))),
-            ] else const Spacer(),
-            if (!_answered) Text('Score: $_score', style: theme.textTheme.labelLarge?.copyWith(color: colorScheme.onSurfaceVariant)),
+              SizedBox(width: double.infinity, child: FilledButton(onPressed: _next, child: Text(_index == questions.length - 1 ? 'Finish quiz' : 'Next question'))),
+            ] else ...[
+              const Spacer(),
+              Text('Tip: choose the best answer to see the correct one.', style: theme.textTheme.bodySmall?.copyWith(color: colorScheme.onSurfaceVariant)),
+            ],
           ],
         ),
       ),

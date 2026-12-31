@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 
 import 'matching_game_screen.dart';
-import 'quiz_screen.dart';
+import 'quiz_list_screen.dart';
 import 'writing_task_screen.dart';
 
 class ActivitiesScreen extends StatelessWidget {
@@ -31,12 +31,12 @@ class ActivitiesScreen extends StatelessWidget {
           ),
           const SizedBox(height: 20),
           _ActivityCard(
-            title: 'Culture Quiz',
-            description: 'Answer multiple-choice questions about Indian festivals, art, dance, and heritage.',
+            title: 'Culture Quizzes',
+            description: 'Answer 5-question quizzes for each topic with score and correct answers.',
             icon: Icons.quiz_outlined,
             color: const Color(0xFFD97745),
-            meta: '4 questions',
-            onTap: () => Navigator.of(context).push(MaterialPageRoute<void>(builder: (_) => const QuizScreen())),
+            meta: '7 topics • 5 Qs',
+            onTap: () => Navigator.of(context).push(MaterialPageRoute<void>(builder: (_) => const QuizListScreen())),
           ),
           _ActivityCard(
             title: 'Matching Game',
