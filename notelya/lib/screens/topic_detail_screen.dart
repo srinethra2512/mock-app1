@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import '../models/cultural_topic.dart';
 import '../services/bookmark_store.dart';
 import '../services/progress_store.dart';
+import '../utils/share_helper.dart';
 import '../widgets/audio_summary_card.dart';
 
 class TopicDetailScreen extends StatelessWidget {
@@ -33,6 +34,15 @@ class TopicDetailScreen extends StatelessWidget {
                 backgroundColor: colorScheme.surface,
                 foregroundColor: Colors.white,
                 actions: [
+                  IconButton(
+                    tooltip: 'Share on WhatsApp',
+                    onPressed: () {
+                      final text =
+                          'Learn about ${topic.title} on Notelya!\n\n${topic.description}\n\nLocation: ${topic.location}';
+                      ShareHelper.shareOnWhatsApp(context, text);
+                    },
+                    icon: const Icon(Icons.share_outlined),
+                  ),
                   Padding(
                     padding: const EdgeInsets.only(right: 8),
                     child: IconButton(

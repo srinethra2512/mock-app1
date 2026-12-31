@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import '../data/culture_data.dart';
 import '../models/culture_category.dart';
 import '../services/streak_store.dart';
+import '../utils/share_helper.dart';
 import '../widgets/notelya_logo.dart';
 import 'progress_screen.dart';
 import 'search_screen.dart';
@@ -413,7 +414,17 @@ class HomeScreen extends StatelessWidget {
                       ),
                     ),
                     const Spacer(),
-                    const Icon(Icons.auto_awesome, color: Colors.white, size: 20),
+                    InkWell(
+                      onTap: () {
+                        ShareHelper.shareOnWhatsApp(context, 'Did you know? ${fact.fact} - Notelya');
+                      },
+                      borderRadius: BorderRadius.circular(20),
+                      child: Container(
+                        padding: const EdgeInsets.all(6),
+                        decoration: BoxDecoration(color: Colors.white.withOpacity(0.2), shape: BoxShape.circle),
+                        child: const Icon(Icons.share, color: Colors.white, size: 18),
+                      ),
+                    ),
                   ],
                 ),
                 const SizedBox(height: 14),
