@@ -1,5 +1,9 @@
 import 'package:flutter/material.dart';
 
+import 'matching_game_screen.dart';
+import 'quiz_screen.dart';
+import 'writing_task_screen.dart';
+
 class ActivitiesScreen extends StatelessWidget {
   const ActivitiesScreen({super.key});
 
@@ -7,30 +11,6 @@ class ActivitiesScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     final colorScheme = theme.colorScheme;
-
-    final activities = const [
-      _ActivityItem(
-        title: 'Daily Culture Quiz',
-        description: 'Test what you know about India\'s heritage with quick questions.',
-        icon: Icons.quiz_outlined,
-        color: Color(0xFFD97745),
-        status: 'Coming soon',
-      ),
-      _ActivityItem(
-        title: 'Match the Tradition',
-        description: 'Match festivals, foods, and art forms to their regions.',
-        icon: Icons.extension_outlined,
-        color: Color(0xFF7A8B4A),
-        status: 'Coming soon',
-      ),
-      _ActivityItem(
-        title: 'Culture Story Cards',
-        description: 'Read short stories about monuments, heroes, and local customs.',
-        icon: Icons.auto_stories_outlined,
-        color: Color(0xFF5C7FA6),
-        status: 'Coming soon',
-      ),
-    ];
 
     return Scaffold(
       appBar: AppBar(title: const Text('Activities')),
@@ -43,40 +23,59 @@ class ActivitiesScreen extends StatelessWidget {
           ),
           const SizedBox(height: 8),
           Text(
-            'Fun activities will help you remember India\'s culture and heritage.',
+            'Practice what you learn with quizzes, matching games, and writing tasks.',
             style: theme.textTheme.bodyLarge?.copyWith(
               color: colorScheme.onSurfaceVariant,
               height: 1.5,
             ),
           ),
           const SizedBox(height: 20),
-          ...activities.map((item) => _ActivityCard(item: item)),
+          _ActivityCard(
+            title: 'Culture Quiz',
+            description: 'Answer multiple-choice questions about Indian festivals, art, dance, and heritage.',
+            icon: Icons.quiz_outlined,
+            color: const Color(0xFFD97745),
+            meta: '4 questions',
+            onTap: () => Navigator.of(context).push(MaterialPageRoute<void>(builder: (_) => const QuizScreen())),
+          ),
+          _ActivityCard(
+            title: 'Matching Game',
+            description: 'Match cultural items like Pongal, Bharatanatyam, and Tanjore painting to their meanings.',
+            icon: Icons.extension_outlined,
+            color: const Color(0xFF7A8B4A),
+            meta: '4 pairs',
+            onTap: () => Navigator.of(context).push(MaterialPageRoute<void>(builder: (_) => const MatchingGameScreen())),
+          ),
+          _ActivityCard(
+            title: 'Writing Tasks',
+            description: 'Write short reflections about festivals, heritage places, and cultural art forms.',
+            icon: Icons.edit_note_rounded,
+            color: const Color(0xFF5C7FA6),
+            meta: '3 prompts',
+            onTap: () => Navigator.of(context).push(MaterialPageRoute<void>(builder: (_) => const WritingTaskScreen())),
+          ),
         ],
       ),
     );
   }
 }
 
-class _ActivityItem {
+class _ActivityCard extends StatelessWidget {
   final String title;
   final String description;
   final IconData icon;
   final Color color;
-  final String status;
+  final String meta;
+  final VoidCallback onTap;
 
-  const _ActivityItem({
+  const _ActivityCard({
     required this.title,
     required this.description,
     required this.icon,
     required this.color,
-    required this.status,
+    required this.meta,
+    required this.onTap,
   });
-}
-
-class _ActivityCard extends StatelessWidget {
-  final _ActivityItem item;
-
-  const _ActivityCard({required this.item});
 
   @override
   Widget build(BuildContext context) {
@@ -85,65 +84,59 @@ class _ActivityCard extends StatelessWidget {
 
     return Container(
       margin: const EdgeInsets.only(bottom: 14),
-      padding: const EdgeInsets.all(18),
-      decoration: BoxDecoration(
+      child: Material(
         color: Colors.white,
         borderRadius: BorderRadius.circular(22),
-        border: Border.all(color: colorScheme.outlineVariant.withOpacity(0.45)),
-      ),
-      child: Row(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Container(
-            width: 52,
-            height: 52,
+        child: InkWell(
+          borderRadius: BorderRadius.circular(22),
+          onTap: onTap,
+          child: Container(
+            padding: const EdgeInsets.all(18),
             decoration: BoxDecoration(
-              color: item.color.withOpacity(0.14),
-              borderRadius: BorderRadius.circular(16),
+              borderRadius: BorderRadius.circular(22),
+              border: Border.all(color: colorScheme.outlineVariant.withOpacity(0.45)),
             ),
-            child: Icon(item.icon, color: item.color),
-          ),
-          const SizedBox(width: 14),
-          Expanded(
-            child: Column(
+            child: Row(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Row(
-                  children: [
-                    Expanded(
-                      child: Text(
-                        item.title,
-                        style: theme.textTheme.titleMedium?.copyWith(fontWeight: FontWeight.w800),
-                      ),
-                    ),
-                    Container(
-                      padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
-                      decoration: BoxDecoration(
-                        color: colorScheme.secondaryContainer,
-                        borderRadius: BorderRadius.circular(20),
-                      ),
-                      child: Text(
-                        item.status,
-                        style: theme.textTheme.labelSmall?.copyWith(
-                          color: colorScheme.onSecondaryContainer,
-                          fontWeight: FontWeight.w700,
-                        ),
-                      ),
-                    ),
-                  ],
+                Container(
+                  width: 52,
+                  height: 52,
+                  decoration: BoxDecoration(color: color.withOpacity(0.14), borderRadius: BorderRadius.circular(16)),
+                  child: Icon(icon, color: color),
                 ),
-                const SizedBox(height: 6),
-                Text(
-                  item.description,
-                  style: theme.textTheme.bodyMedium?.copyWith(
-                    color: colorScheme.onSurfaceVariant,
-                    height: 1.45,
+                const SizedBox(width: 14),
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Row(
+                        children: [
+                          Expanded(child: Text(title, style: theme.textTheme.titleMedium?.copyWith(fontWeight: FontWeight.w800))),
+                          Container(
+                            padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
+                            decoration: BoxDecoration(color: colorScheme.secondaryContainer, borderRadius: BorderRadius.circular(20)),
+                            child: Text(meta, style: theme.textTheme.labelSmall?.copyWith(color: colorScheme.onSecondaryContainer, fontWeight: FontWeight.w700)),
+                          ),
+                        ],
+                      ),
+                      const SizedBox(height: 6),
+                      Text(description, style: theme.textTheme.bodyMedium?.copyWith(color: colorScheme.onSurfaceVariant, height: 1.45)),
+                      const SizedBox(height: 10),
+                      Row(
+                        children: [
+                          Text('Start', style: theme.textTheme.labelLarge?.copyWith(color: color, fontWeight: FontWeight.w700)),
+                          const SizedBox(width: 4),
+                          Icon(Icons.arrow_forward_rounded, size: 18, color: color),
+                        ],
+                      ),
+                    ],
                   ),
                 ),
               ],
             ),
           ),
-        ],
+        ),
       ),
     );
   }
