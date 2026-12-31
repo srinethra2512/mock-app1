@@ -82,7 +82,7 @@ class CultureData {
     title: 'Taj Mahal',
     subtitle: 'A timeless symbol of love',
     description:
-        'Discover the story behind India\'s most iconic monument — a masterpiece of Mughal architecture and a UNESCO World Heritage Site in Agra.',
+        'Discover the story behind India\'s most iconic monument ï¿½ a masterpiece of Mughal architecture and a UNESCO World Heritage Site in Agra.',
     imageUrl:
         'https://images.unsplash.com/photo-1564507592333-c60657eea523?auto=format&fit=crop&w=1200&q=80',
     categoryLabel: 'Featured Monument',
@@ -132,6 +132,25 @@ class CultureData {
       tag: 'Festival of Lights',
     ),
     CulturalTopic(
+      id: 'pongal',
+      title: 'Pongal',
+      location: 'Tamil Nadu',
+      description: 'A harvest festival thanking the Sun, nature, and farmers for abundance and prosperity.',
+      introduction:
+          'Pongal is a joyful harvest festival celebrated mainly in Tamil Nadu. It marks gratitude to the Sun God, nature, and farm animals for a good harvest and the blessings of life.',
+      history:
+          'Pongal has ancient roots in Tamil culture and is linked to the Sangam period. The festival is celebrated during the Tamil month of Thai and reflects agrarian traditions, where families cook the special dish Pongal as an offering of thanks.',
+      importantPoints: [
+        'Celebrated over four days: Bhogi, Thai Pongal, Mattu Pongal, and Kaanum Pongal.',
+        'Named after the traditional dish Pongal, made with newly harvested rice and milk.',
+        'Homes are decorated with kolam to welcome prosperity.',
+        'Highlights Tamil culture, farming traditions, and respect for nature.',
+      ],
+      categoryId: 'festivals',
+      categoryLabel: 'Festivals',
+      imageUrl: 'https://images.unsplash.com/photo-1524492412937-b28074a5d7da?auto=format&fit=crop&w=1200&q=80',
+      tag: 'Harvest Festival',
+    ),    CulturalTopic(
       id: 'holi',
       title: 'Holi',
       location: 'North India & beyond',
@@ -172,6 +191,25 @@ class CultureData {
       tag: 'Folk Art',
     ),
     CulturalTopic(
+      id: 'tanjore-painting',
+      title: 'Tanjore Painting',
+      location: 'Thanjavur, Tamil Nadu',
+      description: 'A classical South Indian painting style famous for rich colors and gold foil work.',
+      introduction:
+          'Tanjore painting, also called Thanjavur painting, is a traditional South Indian art form known for rich colors, devotional themes, and distinctive gold foil that gives the artwork a radiant glow.',
+      history:
+          'Tanjore painting flourished under the Nayak and Maratha rulers of Thanjavur from the 16th to 19th centuries. Artists often depicted Hindu gods and goddesses on wooden panels, making it a treasured heritage of Tamil Nadu.',
+      importantPoints: [
+        'Originated in Thanjavur (Tanjore), Tamil Nadu.',
+        'Known for gold foil, bright colors, and gem-like decorations.',
+        'Common subjects include Hindu deities and religious stories.',
+        'Traditionally painted on wooden boards with rich detailing.',
+      ],
+      categoryId: 'art',
+      categoryLabel: 'Art',
+      imageUrl: 'https://images.unsplash.com/photo-1578301978693-85fa9c0320b9?auto=format&fit=crop&w=1200&q=80',
+      tag: 'Classical Art',
+    ),    CulturalTopic(
       id: 'bharatanatyam',
       title: 'Bharatanatyam',
       location: 'Tamil Nadu',
@@ -262,7 +300,7 @@ class CultureData {
           'The practice of Namaste comes from ancient Indian customs and is rooted in the idea of honoring the divine or goodness in another person. It is widely used in daily life, prayer, yoga, and cultural ceremonies.',
       importantPoints: [
         'A respectful greeting used across India.',
-        'Often accompanied by the words “Namaste” or “Namaskar”.',
+        'Often accompanied by the words ï¿½Namasteï¿½ or ï¿½Namaskarï¿½.',
         'Represents humility, respect, and positivity.',
         'Common in homes, schools, temples, and cultural events.',
       ],
