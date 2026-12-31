@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../widgets/notelya_logo.dart';
-import 'home_screen.dart';
+import 'main_shell.dart';
 
 class WelcomeScreen extends StatelessWidget {
   const WelcomeScreen({super.key});
@@ -111,7 +111,7 @@ class WelcomeScreen extends StatelessWidget {
                     onPressed: () {
                       Navigator.of(context).pushReplacement(
                         MaterialPageRoute<void>(
-                          builder: (_) => const HomeScreen(),
+                          builder: (_) => const MainShell(),
                         ),
                       );
                     },
