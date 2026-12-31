@@ -31,6 +31,9 @@ void main() {
     await tester.tap(find.text('Explore').last);
     await tester.pumpAndSettle();
     expect(find.text('Explore India by theme'), findsOneWidget);
+    expect(find.text('Category filters'), findsOneWidget);
+    expect(find.text('Cultural topic collections'), findsOneWidget);
+    expect(find.text('All'), findsOneWidget);
 
     // Switch to My Notebook tab
     await tester.tap(find.text('My Notebook').last);
