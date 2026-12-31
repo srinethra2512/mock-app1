@@ -53,7 +53,7 @@ class TopicDetailScreen extends StatelessWidget {
                   ),
                 ],
                 flexibleSpace: FlexibleSpaceBar(
-                  titlePadding: const EdgeInsetsDirectional.fromLTRB(56, 0, 56, 16),
+                  titlePadding: const EdgeInsetsDirectional.only(start: 56, end: 56, bottom: 16),
                   title: Text(
                     topic.title,
                     maxLines: 1,

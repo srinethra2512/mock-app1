@@ -56,7 +56,11 @@ class _WelcomeScreenState extends State<WelcomeScreen> with SingleTickerProvider
                   opacity: _fade,
                   child: SlideTransition(
                     position: _slide,
-                    child: Column(
+                    child: SingleChildScrollView(
+                      child: ConstrainedBox(
+                        constraints: BoxConstraints(minHeight: MediaQuery.of(context).size.height - 80),
+                        child: IntrinsicHeight(
+                          child: Column(
                       children: [
                         const SizedBox(height: 12),
                         Align(
@@ -126,6 +130,9 @@ class _WelcomeScreenState extends State<WelcomeScreen> with SingleTickerProvider
                         Text('Learn. Discover. Celebrate India.', style: theme.textTheme.bodyMedium?.copyWith(color: colorScheme.onSurfaceVariant, fontWeight: FontWeight.w500)),
                         const SizedBox(height: 8),
                       ],
+                          ),
+                        ),
+                      ),
                     ),
                   ),
                 ),

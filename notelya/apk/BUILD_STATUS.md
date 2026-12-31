@@ -2,21 +2,19 @@
 
 Requested output: `notelya-1.0.0-release.apk`
 
-Status: **Not built in this environment** because Flutter/Dart SDK is not installed (`flutter` not found in PATH on this machine).
+Status: **Built successfully** (local Flutter/Android setup installed in this environment).
 
-## To build locally
+- Flutter: 3.50.4 (Dart 3.14.4)
+- Android SDK: C:\Android\sdk (platforms;android-35, build-tools;35.0.0)
+- Build: `flutter build apk --release` completed
+- APK: `notelya/apk/notelya-1.0.0-release.apk` (52,532,449 bytes)
 
-From `notelya/`:
+## Build command used
 
-```bash
+```powershell
 flutter pub get
 flutter analyze
 flutter test
 flutter build apk --release
-```
-
-Then copy/rename the APK:
-
-```powershell
-Copy-Item build/app/outputs/flutter-apk/app-release.apk apk/notelya-1.0.0-release.apk -Force
+Copy-Item build\app\outputs\flutter-apk\app-release.apk apk\notelya-1.0.0-release.apk -Force
 ```
