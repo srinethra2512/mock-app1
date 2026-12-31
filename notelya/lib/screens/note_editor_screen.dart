@@ -30,7 +30,7 @@ class _NoteEditorScreenState extends State<NoteEditorScreen> {
     super.dispose();
   }
 
-  void _save() {
+  Future<void> _save() async {
     final title = _titleController.text;
     final content = _contentController.text;
     if (title.trim().isEmpty && content.trim().isEmpty) {
@@ -39,11 +39,11 @@ class _NoteEditorScreenState extends State<NoteEditorScreen> {
     }
     final store = NotesStore.instance;
     if (widget.note == null) {
-      store.addNote(title: title, content: content);
+      await store.addNote(title: title, content: content);
     } else {
-      store.updateNote(widget.note!.id, title: title, content: content);
+      await store.updateNote(widget.note!.id, title: title, content: content);
     }
-    Navigator.of(context).pop();
+    if (mounted) Navigator.of(context).pop();
   }
 
   @override
