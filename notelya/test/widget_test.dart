@@ -72,7 +72,8 @@ void main() {
     // Switch to My Notebook tab and verify bookmark
     await tester.tap(find.text('My Notebook').last);
     await tester.pumpAndSettle();
-    expect(find.text('Your learning notes'), findsOneWidget);
+    expect(find.text('Saved Topics'), findsOneWidget);
+    expect(find.text('My Notes'), findsOneWidget);
     expect(find.text('Diwali'), findsWidgets);
   });
 }
