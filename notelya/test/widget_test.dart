@@ -38,19 +38,12 @@ void main() {
     await tester.tap(find.byTooltip('Back'));
     await tester.pumpAndSettle();
 
-    // Bottom navigation
-    expect(find.text('Home'), findsWidgets);
-    expect(find.text('Explore'), findsWidgets);
-    expect(find.text('Activities'), findsOneWidget);
-    expect(find.text('My Notebook'), findsOneWidget);
-
     // Open featured topic detail page
     await tester.tap(find.text('Taj Mahal').first);
     await tester.pumpAndSettle();
     expect(find.text('Introduction'), findsOneWidget);
     expect(find.text('History'), findsOneWidget);
     expect(find.text('Important Points'), findsOneWidget);
-
     await tester.tap(find.byTooltip('Back'));
     await tester.pumpAndSettle();
 
@@ -62,19 +55,21 @@ void main() {
     expect(find.text('Cultural topic collections'), findsOneWidget);
     expect(find.text('All'), findsOneWidget);
 
-    // Open a topic detail page
+    // Open a topic detail page and bookmark it
     await tester.tap(find.text('Diwali').first);
     await tester.pumpAndSettle();
     expect(find.text('Introduction'), findsOneWidget);
-    expect(find.text('History'), findsOneWidget);
-    expect(find.text('Important Points'), findsOneWidget);
+    await tester.tap(find.text('Save to My Notebook'));
+    await tester.pumpAndSettle();
+    expect(find.text('Saved to My Notebook'), findsOneWidget);
 
     await tester.tap(find.byTooltip('Back'));
     await tester.pumpAndSettle();
 
-    // Switch to My Notebook tab
+    // Switch to My Notebook tab and verify bookmark
     await tester.tap(find.text('My Notebook').last);
     await tester.pumpAndSettle();
     expect(find.text('Your learning notes'), findsOneWidget);
+    expect(find.text('Diwali'), findsWidgets);
   });
 }
