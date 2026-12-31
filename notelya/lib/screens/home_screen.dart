@@ -24,7 +24,14 @@ class HomeScreen extends StatelessWidget {
 
     return Scaffold(
       body: SafeArea(
-        child: CustomScrollView(
+        child: LayoutBuilder(
+          builder: (context, constraints) {
+            final isWide = constraints.maxWidth > 700;
+            final isTablet = constraints.maxWidth > 500;
+            return Center(
+              child: ConstrainedBox(
+                constraints: const BoxConstraints(maxWidth: 980),
+                child: CustomScrollView(
           slivers: [
             SliverToBoxAdapter(
               child: Padding(
@@ -109,12 +116,18 @@ class HomeScreen extends StatelessWidget {
                 delegate: SliverChildBuilderDelegate(
                   (context, index) {
                     final category = categories[index];
-                    return _CategoryCard(category: category);
+                    return TweenAnimationBuilder<double>(
+                      tween: Tween(begin: 0.96, end: 1),
+                      duration: Duration(milliseconds: 250 + (index * 40)),
+                      curve: Curves.easeOutCubic,
+                      builder: (context, value, child) => Transform.scale(scale: value, child: Opacity(opacity: value.clamp(0.0, 1.0), child: child)),
+                      child: _CategoryCard(category: category),
+                    );
                   },
                   childCount: categories.length,
                 ),
-                gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
-                  crossAxisCount: 2,
+                gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
+                  crossAxisCount: isWide ? 4 : (isTablet ? 3 : 2),
                   mainAxisSpacing: 14,
                   crossAxisSpacing: 14,
                   childAspectRatio: 0.86,
@@ -128,6 +141,10 @@ class HomeScreen extends StatelessWidget {
               ),
             ),
           ],
+        ),
+              ),
+            );
+          },
         ),
       ),
     );

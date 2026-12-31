@@ -19,6 +19,8 @@ class NotelyaApp extends StatelessWidget {
           theme: AppTheme.lightTheme,
           darkTheme: AppTheme.darkTheme,
           themeMode: settings.themeMode,
+          themeAnimationDuration: const Duration(milliseconds: 350),
+          themeAnimationCurve: Curves.easeInOutCubic,
           builder: (context, child) {
             final mediaQuery = MediaQuery.of(context);
             return MediaQuery(
