@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../models/cultural_topic.dart';
 import '../services/bookmark_store.dart';
+import '../widgets/audio_summary_card.dart';
 
 class TopicDetailScreen extends StatelessWidget {
   final CulturalTopic topic;
@@ -117,6 +118,11 @@ class TopicDetailScreen extends StatelessWidget {
                         style: theme.textTheme.bodyLarge?.copyWith(color: colorScheme.primary, fontWeight: FontWeight.w600, height: 1.5),
                       ),
                       const SizedBox(height: 24),
+                      AudioSummaryCard(
+                        title: topic.title,
+                        summary: '${topic.introduction} ${topic.history}',
+                      ),
+                      const SizedBox(height: 16),
                       _SectionCard(
                         icon: Icons.menu_book_outlined,
                         title: 'Introduction',

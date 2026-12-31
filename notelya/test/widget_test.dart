@@ -31,6 +31,7 @@ void main() {
     expect(find.text('Pongal'), findsWidgets);
     await tester.tap(find.text('Pongal').last);
     await tester.pumpAndSettle();
+    expect(find.text('Audio Summary'), findsOneWidget);
     expect(find.text('Introduction'), findsOneWidget);
     expect(find.text('History'), findsOneWidget);
     expect(find.text('Important Points'), findsOneWidget);
@@ -42,6 +43,7 @@ void main() {
     // Open featured topic detail page
     await tester.tap(find.text('Taj Mahal').first);
     await tester.pumpAndSettle();
+    expect(find.text('Audio Summary'), findsOneWidget);
     expect(find.text('Introduction'), findsOneWidget);
     expect(find.text('History'), findsOneWidget);
     expect(find.text('Important Points'), findsOneWidget);
