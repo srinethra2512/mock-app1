@@ -17,6 +17,7 @@ void main() {
 
     // Home tab
     expect(find.text('Featured cultural topic'), findsOneWidget);
+    expect(find.text('Did you know?'), findsWidgets);
     expect(find.text('Taj Mahal'), findsOneWidget);
     expect(find.text('Cultural categories'), findsOneWidget);
     expect(find.byIcon(Icons.search_rounded), findsOneWidget);

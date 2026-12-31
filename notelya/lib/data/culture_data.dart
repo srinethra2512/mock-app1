@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../models/culture_category.dart';
 import '../models/cultural_topic.dart';
+import '../models/cultural_fact.dart';
 import '../models/featured_topic.dart';
 
 class CultureData {
@@ -319,6 +320,34 @@ class CultureData {
       imageUrl: 'https://images.unsplash.com/photo-1524492412937-b28074a5d7da?auto=format&fit=crop&w=1200&q=80',
       tag: 'Everyday Culture',
       keywords: ['namaste', 'greeting', 'tradition', 'respect', 'culture', 'customs'],
+    ),
+  ];
+
+  static const List<CulturalFact> didYouKnowFacts = [
+    CulturalFact(
+      fact: 'India is home to 40+ UNESCO World Heritage Sites, from the Taj Mahal to Hampi.',
+      category: 'Heritage',
+      colorValue: 0xFFD97745,
+    ),
+    CulturalFact(
+      fact: 'Pongal is a four-day harvest festival in Tamil Nadu that thanks the Sun, nature, and farmers.',
+      category: 'Festivals',
+      colorValue: 0xFFE0A63A,
+    ),
+    CulturalFact(
+      fact: 'Bharatanatyam is one of the oldest classical dance forms, with roots in Tamil Nadu temple traditions.',
+      category: 'Dance',
+      colorValue: 0xFFD96C80,
+    ),
+    CulturalFact(
+      fact: 'Tanjore paintings are famous for real gold foil work and rich, glowing colors.',
+      category: 'Art',
+      colorValue: 0xFF7A8B4A,
+    ),
+    CulturalFact(
+      fact: 'India has 22 officially recognized languages and hundreds of regional dialects.',
+      category: 'Culture',
+      colorValue: 0xFF5C7FA6,
     ),
   ];
 
