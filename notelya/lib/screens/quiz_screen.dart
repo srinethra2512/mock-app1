@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../data/activity_data.dart';
+import '../services/progress_store.dart';
 
 class QuizScreen extends StatefulWidget {
   final TopicQuiz quiz;
@@ -42,6 +43,7 @@ class _QuizScreenState extends State<QuizScreen> {
 
   void _showResult() {
     final total = widget.quiz.questions.length;
+    ProgressStore.instance.markQuizCompleted(widget.quiz.id, _score, total);
     showDialog<void>(
       context: context,
       builder: (context) => AlertDialog(

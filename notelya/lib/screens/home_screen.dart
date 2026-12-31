@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import '../data/culture_data.dart';
 import '../models/culture_category.dart';
 import '../widgets/notelya_logo.dart';
+import 'progress_screen.dart';
 import 'search_screen.dart';
 import 'topic_detail_screen.dart';
 
@@ -147,26 +148,12 @@ class HomeScreen extends StatelessWidget {
             ],
           ),
         ),
-        Container(
-          padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
-          decoration: BoxDecoration(
-            color: colorScheme.secondaryContainer,
-            borderRadius: BorderRadius.circular(20),
-          ),
-          child: Row(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              Icon(Icons.school_outlined, size: 16, color: colorScheme.onSecondaryContainer),
-              const SizedBox(width: 6),
-              Text(
-                'Student',
-                style: theme.textTheme.labelMedium?.copyWith(
-                  color: colorScheme.onSecondaryContainer,
-                  fontWeight: FontWeight.w700,
-                ),
-              ),
-            ],
-          ),
+        IconButton(
+          tooltip: 'My progress',
+          onPressed: () {
+            Navigator.of(context).push(MaterialPageRoute<void>(builder: (_) => const ProgressScreen()));
+          },
+          icon: Icon(Icons.insights_rounded, color: colorScheme.primary),
         ),
       ],
     );

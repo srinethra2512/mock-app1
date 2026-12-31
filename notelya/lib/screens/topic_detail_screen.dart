@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../models/cultural_topic.dart';
 import '../services/bookmark_store.dart';
+import '../services/progress_store.dart';
 import '../widgets/audio_summary_card.dart';
 
 class TopicDetailScreen extends StatelessWidget {
@@ -14,6 +15,9 @@ class TopicDetailScreen extends StatelessWidget {
     final theme = Theme.of(context);
     final colorScheme = theme.colorScheme;
     final store = BookmarkStore.instance;
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      ProgressStore.instance.markTopicViewed(topic.id);
+    });
 
     return AnimatedBuilder(
       animation: store,
